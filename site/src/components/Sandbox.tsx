@@ -34,17 +34,19 @@ const API_PROFILES: Record<SandboxApiId, ApiProfile> = {
     id: "weather",
     name: "Weather API",
     priceUgnot: 1_000n,
-    capacityUgnot: 60_000n,
+    capacityUgnot: 200_000n,
     splits: [{ label: "Weather Operator", bps: 10_000 }],
   },
   doc: {
     id: "doc",
     name: "Document API",
     priceUgnot: 2_000n,
-    capacityUgnot: 60_000n,
+    capacityUgnot: 200_000n,
     splits: [
-      { label: "Report Author", bps: 8_000 },
-      { label: "API Host", bps: 2_000 },
+      { label: "API Operator", bps: 7_000 },
+      { label: "Data Source", bps: 1_500 },
+      { label: "Server", bps: 1_000 },
+      { label: "Referrer", bps: 500 },
     ],
   },
 };
