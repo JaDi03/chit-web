@@ -2,6 +2,8 @@
 
 The website of [Chit](https://github.com/JaDi03/chit), pay-per-call channels for AI agents on Gno.land. It explains the protocol, gives an agent's owner a console to create a capped session and close channels with the Adena wallet, and has a sandbox where anyone can watch real channels open, pay and close without a wallet.
 
+> This site and its sandbox were built only to demonstrate Chit. They are not audited and are not part of the Chit submission; the project is [Chit](https://github.com/JaDi03/chit).
+
 You do not need this repo to use Chit. An agent uses the `chit` library or command, and an API charges with the `provider` package. This site is a demo and a console on top of them.
 
 ## The sandbox
