@@ -1,4 +1,6 @@
 {$CHIT_WEB_SITE} {
 	header Strict-Transport-Security "max-age=31536000"
+	# keep browsers on HTTP/2: some networks drop HTTP/3 over UDP mid-download
+	header Alt-Svc clear
 	reverse_proxy 127.0.0.1:{$CHIT_WEB_PORT}
 }
