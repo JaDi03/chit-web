@@ -152,7 +152,7 @@ func sandboxFromEnv(logger *slog.Logger) (*sandbox, error) {
 	if err != nil {
 		return nil, err
 	}
-	deposit, err := envInt("SANDBOX_DEPOSIT", 60000)
+	deposit, err := envInt("SANDBOX_DEPOSIT", 200000)
 	if err != nil {
 		return nil, err
 	}
@@ -173,7 +173,7 @@ func sandboxFromEnv(logger *slog.Logger) (*sandbox, error) {
 		Deposit: deposit, MaxPrice: maxPrice,
 		Life:  3 * time.Hour,
 		PerIP: 3, PerDay: int(perDay),
-		MaxPays: 29, PayGap: 500 * time.Millisecond,
+		MaxPays: 99, PayGap: 500 * time.Millisecond,
 		ClientIP: clientIPFrom(trusted),
 		Logger:   logger,
 	})

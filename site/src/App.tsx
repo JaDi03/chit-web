@@ -62,8 +62,8 @@ export function App() {
                     <span className="step-num tabular">4</span>
                     <h3 className="step-title">Receivers paid in one atomic transaction</h3>
                     <p className="step-copy">
-                      An author, a host and a data provider each get their share in the same
-                      settle, such as 80% and 20%.
+                      An API operator, its data source, a server and a referrer each get their
+                      share in the same settle, such as 70%, 15%, 10% and 5%.
                     </p>
                   </li>
                   <li className="step-card">
@@ -180,7 +180,7 @@ export function App() {
                     <h3 className="step-title">One Settle splits payouts on chain</h3>
                     <p className="step-copy">
                       The provider submits the highest confirmed receipt to split payouts among up
-                      to four receivers atomically, such as 80% author and 20% API host. Unspent
+                      to four receivers atomically, such as 70%, 15%, 10% and 5%. Unspent
                       funds return via Reclaim.
                     </p>
                   </li>
