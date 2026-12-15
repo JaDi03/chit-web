@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <mask id="chit-favicon-mask" maskUnits="userSpaceOnUse" x="-8" y="-8" width="72" height="52">
+      <rect x="-8" y="-8" width="72" height="52" fill="white" />
+      <rect x="17" y="-4" width="2.4" height="44" fill="black" />
+      <circle cx="18.2" cy="8" r="3.2" fill="black" />
+      <circle cx="18.2" cy="18" r="3.2" fill="black" />
+      <circle cx="18.2" cy="28" r="3.2" fill="black" />
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#181711" />
+  <g transform="translate(5, 14) rotate(-12 27 18)">
+    <g mask="url(#chit-favicon-mask)">
+      <path d="M7 0 H18.2 V36 H7 A7 7 0 0 1 0 29 V7 A7 7 0 0 1 7 0 Z" fill="#D49B35" />
+      <path d="M18.2 0 H47 A7 7 0 0 1 54 7 V29 A7 7 0 0 1 47 36 H18.2 V0 Z" fill="#F2D388" />
+    </g>
+  </g>
+</svg>

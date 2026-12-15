@@ -1,0 +1,58 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_DEFAULT_NETWORK: ${VITE_DEFAULT_NETWORK:-onyx-1}
+        VITE_REALM_PATH: ${VITE_REALM_PATH:-}
+        VITE_MAINNET_REALM_PATH: ${VITE_MAINNET_REALM_PATH:-}
+        VITE_DEMO_VIDEO_URL: ${VITE_DEMO_VIDEO_URL:-}
+        VITE_REPO_URL: ${VITE_REPO_URL:-https://github.com/JaDi03/chit}
+    image: chit-web:local
+    environment:
+      SANDBOX_NETWORK: ${SANDBOX_NETWORK:-onyx-1}
+      SANDBOX_REALM: ${SANDBOX_REALM:-}
+      SANDBOX_KEY_NAME: ${SANDBOX_KEY_NAME:-}
+      SANDBOX_OWNER: ${SANDBOX_OWNER:-}
+      SANDBOX_WEATHER_URL: ${SANDBOX_WEATHER_URL:-}
+      SANDBOX_DOC_URL: ${SANDBOX_DOC_URL:-}
+      SANDBOX_VISITS_PER_DAY: ${SANDBOX_VISITS_PER_DAY:-12}
+      CHIT_KEY_PASSWORD: ${SANDBOX_KEY_PASSWORD:-}
+      # the published port is bound to 127.0.0.1, so only the host's proxy
+      # reaches it, through Docker's bridge
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1,172.16.0.0/12}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8183}:8080"
+    volumes:
+      - web_data:/data
+      - gnokey_home:/gnokey
+    restart: unless-stopped
+    stdin_open: true
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    profiles: ["proxy"]
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      CHIT_WEB_SITE: ${CHIT_WEB_SITE:-chit.example.com}
+      CHIT_WEB_PORT: ${WEB_PORT:-8183}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  web_data:
+  gnokey_home:
+  caddy_data:
+  caddy_config:

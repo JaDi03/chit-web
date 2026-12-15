@@ -1,0 +1,22 @@
+# web build and dependencies
+site/node_modules/
+site/dist/*
+!site/dist/.gitkeep
+
+# sandbox data
+data/
+*.db
+*.db-*
+*.db.lock
+
+# build output
+*.exe
+chit-web
+
+# local environment
+.env
+.env.*
+!.env.example
+site/.env
+site/.env.*
+!site/.env.example

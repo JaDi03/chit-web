@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+site/.env
+site/.env.*
+site/node_modules
+site/dist
+data
+*.db
+*.db-*
+*.db.lock
+*.exe
+chit-web
+README.md
+deploy
+compose.yaml

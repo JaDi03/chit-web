@@ -1,0 +1,83 @@
+:root {
+  /* Warm sand and ivory ramp (Moss Trail) */
+  --sand-50: #ffffff;
+  --sand-100: #faf6eb;
+  --sand-200: #efe8d8;
+  --sand-300: #e5dcc6;
+  --sand-400: #d4c394;
+  --sand-600: #766d58;
+
+  /* Olive charcoal ink ramp */
+  --olive-950: #181711;
+  --olive-900: #29271e;
+  --olive-700: #4c493b;
+  --olive-100: #f6f2e6;
+
+  /* Gold and bronze accent ramp */
+  --gold-300: #dfc878;
+  --gold-700: #705810;
+  --gold-800: #59450a;
+
+  /* Status ramp */
+  --ok-700: #166534;
+  --err-700: #b91c1c;
+
+  /* Semantic surfaces and borders */
+  --color-bg-canvas: var(--sand-200);
+  --color-bg-surface: var(--sand-100);
+  --color-bg-elevated: var(--sand-300);
+  --color-bg-code: var(--olive-950);
+  --color-text-code: var(--olive-100);
+  --color-bg-pill-track: var(--sand-300);
+  --color-fill-pill: var(--gold-700);
+  --color-border-subtle: var(--sand-300);
+  --color-border-control: var(--sand-600);
+
+  /* Semantic text */
+  --color-text-primary: var(--olive-950);
+  --color-text-secondary: var(--olive-700);
+
+  /* Semantic accent */
+  --color-accent-solid: var(--olive-950);
+  --color-accent-hover: var(--olive-900);
+  --color-accent-text: var(--gold-700);
+  --color-on-accent: var(--olive-100);
+
+  /* Semantic Chit slip */
+  --color-paper-bg: var(--sand-50);
+  --color-paper-well: var(--sand-100);
+  --color-paper-line: var(--sand-300);
+  --color-paper-ink: var(--olive-950);
+  --color-paper-muted: var(--olive-700);
+  --color-paper-accent: var(--gold-700);
+
+  /* Semantic status */
+  --color-status-ok: var(--ok-700);
+  --color-status-ok-paper: var(--ok-700);
+  --color-status-err: var(--err-700);
+  --color-status-err-paper: var(--err-700);
+  --color-focus-ring: var(--gold-700);
+
+  /* Typography */
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-hero: clamp(2rem, 4.2vw, 3.125rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container-max: 70rem;
+  --header-height: 3.5rem;
+}
