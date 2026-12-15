@@ -229,6 +229,10 @@ a {
   margin-block-end: 1.5rem;
 }
 
+.hero-section .ways-grid {
+  margin-block-end: 1.5rem;
+}
+
 .verify-strip {
   display: flex;
   flex-wrap: wrap;

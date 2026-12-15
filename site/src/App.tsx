@@ -27,14 +27,13 @@ export function App() {
             <section id="overview" className="hero-section" aria-labelledby="hero-title">
               <div className="container">
                 <h1 id="hero-title" className="hero-title">
-                  Pay-per-call channels for agents on Gno.land
+                  Hundreds of payments off-chain, two transactions on chain
                 </h1>
                 <p className="hero-copy">
-                  Paying one on-chain transaction per API call burns fees and waits on every block.
-                  With Chit, one owner session lets an AI agent pay any number of API providers
-                  off-chain from a desktop chatbot (MCP), the terminal (chit pay), or Go code, and
-                  each provider collects in a single transaction that can split revenue across up
-                  to four receivers.
+                  Chit lets an AI agent pay an API on Gno.land for every call without a transaction
+                  per call. The chain sees one transaction to open the channel and one to collect,
+                  and that collect pays up to four receivers at once, or none of them. The agent
+                  pays from a desktop chatbot (MCP), the terminal (chit pay) or Go code.
                 </p>
 
                 <div className="hero-actions">
@@ -49,6 +48,33 @@ export function App() {
                     Open owner console
                   </button>
                 </div>
+
+                <ul className="ways-grid">
+                  <li className="step-card">
+                    <span className="step-num tabular">2 tx</span>
+                    <h3 className="step-title">Open once, collect once</h3>
+                    <p className="step-copy">
+                      Every call in between is a signed receipt sent with the HTTP request. No
+                      fee and no block to wait for.
+                    </p>
+                  </li>
+                  <li className="step-card">
+                    <span className="step-num tabular">4</span>
+                    <h3 className="step-title">Receivers paid in one atomic transaction</h3>
+                    <p className="step-copy">
+                      An author, a host and a data provider each get their share in the same
+                      settle, such as 80% and 20%.
+                    </p>
+                  </li>
+                  <li className="step-card">
+                    <span className="step-num tabular">0</span>
+                    <h3 className="step-title">Fees taken by Chit</h3>
+                    <p className="step-copy">
+                      Coins stay in the owner's wallet until a channel opens, then only the realm
+                      holds them. Providers deploy nothing and sign up nowhere.
+                    </p>
+                  </li>
+                </ul>
 
                 <div className="verify-strip">
                   <div className="verify-item">
