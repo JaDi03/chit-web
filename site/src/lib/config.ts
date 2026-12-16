@@ -30,6 +30,7 @@ export const PLACEHOLDER_REALM = "gno.land/r/<deployer>/chit/v1";
 export interface AppConfig {
   defaultNetwork: NetworkId;
   demoVideoUrl: string;
+  demoVideoEmbedUrl: string;
   realmPath: string;
   isRealmConfigured: boolean;
   mainnetRealmPath: string;
@@ -59,6 +60,24 @@ export function sanitizeExternalUrl(raw: string | undefined): string {
   }
 }
 
+// A YouTube link plays through the privacy-enhanced embed host, the only frame
+// source the page's CSP allows; any other value is not embedded.
+export function youtubeEmbedUrl(url: string): string {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^(www|m)\./, "");
+    let id = "";
+    if (host === "youtube.com" && parsed.pathname === "/watch") {
+      id = parsed.searchParams.get("v") ?? "";
+    } else if (host === "youtu.be") {
+      id = parsed.pathname.slice(1);
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : "";
+  } catch {
+    return "";
+  }
+}
+
 export function getConfig(): AppConfig {
   const envNet = import.meta.env.VITE_DEFAULT_NETWORK;
   const defaultNetwork: NetworkId = envNet === "gnoland-1" ? "gnoland-1" : "onyx-1";
@@ -67,9 +86,12 @@ export function getConfig(): AppConfig {
   const rawMainnet = (import.meta.env.VITE_MAINNET_REALM_PATH ?? "").trim();
   const isMainnetConfigured = rawMainnet.startsWith("gno.land/r/") && !rawMainnet.includes("<");
 
+  const demoVideoUrl = sanitizeExternalUrl(import.meta.env.VITE_DEMO_VIDEO_URL);
+
   return {
     defaultNetwork,
-    demoVideoUrl: sanitizeExternalUrl(import.meta.env.VITE_DEMO_VIDEO_URL),
+    demoVideoUrl,
+    demoVideoEmbedUrl: demoVideoUrl ? youtubeEmbedUrl(demoVideoUrl) : "",
     realmPath: isRealmConfigured ? rawRealm : PLACEHOLDER_REALM,
     isRealmConfigured,
     mainnetRealmPath: isMainnetConfigured ? rawMainnet : PLACEHOLDER_REALM,

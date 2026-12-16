@@ -30,10 +30,11 @@ export function App() {
                   Hundreds of payments off-chain, two transactions on chain
                 </h1>
                 <p className="hero-copy">
-                  Chit lets an AI agent pay an API on Gno.land for every call without a transaction
-                  per call. The chain sees one transaction to open the channel and one to collect,
-                  and that collect pays up to four receivers at once, or none of them. The agent
-                  pays from a desktop chatbot (MCP), the terminal (chit pay) or Go code.
+                  Chit lets an AI agent pay any x402 API on Gno.land call by call, without a
+                  transaction per call. The owner gives the agent a session account with a spending
+                  cap. The chain sees one transaction to open a channel and one to collect, and that
+                  collect pays up to four receivers at once, or none of them. The agent pays from a
+                  desktop chatbot (MCP), the terminal (chit pay) or Go code.
                 </p>
 
                 <div className="hero-actions">
@@ -77,10 +78,17 @@ export function App() {
                 </ul>
 
                 <div className="verify-strip">
-                  <div className="verify-item">
-                    <span>Network:</span>
-                    <strong className="mono-value">{displayNetwork}</strong>
-                  </div>
+                  {config.isMainnetConfigured ? (
+                    <div className="verify-item">
+                      <strong>Live on Gno.land mainnet</strong>
+                      <span className="mono-value">({displayNetwork})</span>
+                    </div>
+                  ) : (
+                    <div className="verify-item">
+                      <span>Network:</span>
+                      <strong className="mono-value">{displayNetwork}</strong>
+                    </div>
+                  )}
                   <div className="verify-item">
                     <span>Realm:</span>
                     {realmHref ? (
@@ -105,16 +113,25 @@ export function App() {
             <section id="demo-video" className="section-block" aria-labelledby="video-heading">
               <div className="container">
                 <h2 id="video-heading" className="section-heading">
-                  End-to-end walkthrough
+                  See how it works
                 </h2>
                 <p className="section-lead">
-                  Watch a live agent pay independent APIs from a chatbot over MCP or the terminal
-                  (chit pay) under one owner session, settle with automatic revenue splits, and
-                  reclaim the remaining balance.
+                  A short video: an agent opens a channel with each API, pays every call
+                  off-chain, and one transaction pays all the receivers.
                 </p>
 
                 <div className="video-stage">
-                  {config.demoVideoUrl ? (
+                  {config.demoVideoEmbedUrl ? (
+                    <iframe
+                      className="video-player"
+                      src={config.demoVideoEmbedUrl}
+                      title="Chit demo video"
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allow="encrypted-media; picture-in-picture; fullscreen"
+                      allowFullScreen
+                    />
+                  ) : config.demoVideoUrl ? (
                     <video className="video-player" controls preload="metadata">
                       <source src={config.demoVideoUrl} />
                       Your browser does not support embedded video.
@@ -154,7 +171,7 @@ export function App() {
                     <span className="step-num tabular">01</span>
                     <h3 className="step-title">Owner authorizes one session</h3>
                     <p className="step-copy">
-                      One session key with a spending cap, expiry, and realm lock covers every API
+                      One session account with a spending cap, expiry, and realm lock covers every API
                       the agent needs. No per-provider accounts or API keys; coins stay in your
                       wallet until needed.
                     </p>

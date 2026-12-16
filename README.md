@@ -72,6 +72,15 @@ docker compose up -d
 
 The sandbox only runs on a test network: the server refuses `gnoland-1`.
 
+### Page settings
+
+These go into the page when it is built, so apply them with `docker compose up -d --build`:
+
+| Variable | What to put |
+| --- | --- |
+| `VITE_MAINNET_REALM_PATH` | the Chit realm path on `gnoland-1`; the page then says it is live on mainnet and links it |
+| `VITE_DEMO_VIDEO_URL` | a YouTube link (`youtube.com/watch?v=...` or `youtu.be/...`), embedded from `youtube-nocookie.com`, or a direct video file |
+
 ### HTTPS
 
 Set `CHIT_WEB_SITE` to your domain and start the bundled Caddy, which gets the certificate:

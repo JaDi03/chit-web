@@ -207,11 +207,11 @@ func staticHandler(dist fs.FS) http.Handler {
 // contentSecurityPolicy allows only this site's own scripts and styles; the
 // owner console reads the chain from the two public RPC endpoints. The Adena
 // wallet runs WebAssembly in the page, which 'wasm-unsafe-eval' allows without
-// allowing eval.
+// allowing eval. The demo video plays only from YouTube's privacy-enhanced host.
 const contentSecurityPolicy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; " +
 	"img-src 'self' data:; font-src 'self'; " +
 	"connect-src 'self' https://rpc.onyx.testnets.gno.land https://rpc.gno.land; " +
-	"media-src 'self' https:; " +
+	"media-src 'self' https:; frame-src https://www.youtube-nocookie.com; " +
 	"object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 func securityHeaders(next http.Handler) http.Handler {
