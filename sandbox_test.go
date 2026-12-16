@@ -516,6 +516,7 @@ func TestStaticAndHeaders(t *testing.T) {
 	csp := rec.Header().Get("Content-Security-Policy")
 	if rec.Code != http.StatusOK || !strings.Contains(csp, "frame-ancestors 'none'") ||
 		!strings.Contains(csp, "script-src 'self' 'wasm-unsafe-eval';") ||
+		!strings.Contains(csp, "frame-src https://www.youtube-nocookie.com;") ||
 		strings.Contains(csp, "'unsafe-inline'") || strings.Contains(csp, "'unsafe-eval'") ||
 		rec.Header().Get("X-Content-Type-Options") != "nosniff" {
 		t.Fatalf("index: %d %q", rec.Code, csp)
